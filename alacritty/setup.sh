@@ -15,7 +15,9 @@ link () {
   echo "  linked: $dst -> $src"
 }
 
-echo "Configuring alacritty -> $HOME/.config/alacritty/alacritty.toml"
-link "$DOTFILE/alacritty.toml" "$HOME/.config/alacritty/alacritty.toml"
+DESTINATION="${XDG_CONFIG_HOME:-$HOME/.config}"
+
+echo "Configuring alacritty -> $DESTINATION/alacritty/alacritty.toml"
+link "$DOTFILE/alacritty.toml" "$DESTINATION/alacritty/alacritty.toml"
 
 echo "Done."
