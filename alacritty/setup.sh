@@ -1,23 +1,10 @@
 #!/usr/bin/env bash
-
-DOTFILE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-
-link () {
-  local src="$1"
-  local dst="$2"
-
-  if [ -e "$dst" ] && [ ! -L "$dst" ]; then
-    echo "  skip: $dst already exists and is not a symlink"
-    return
-  fi
-
-  ln -sf "$src" "$dst"
-  echo "  linked: $dst -> $src"
-}
+source "$(dirname "${BASH_SOURCE[0]}")/../lib/shared.sh"
+MODULE_DIR="$(get_dir "${BASH_SOURCE[0]}")"
 
 DESTINATION="${XDG_CONFIG_HOME:-$HOME/.config}"
 
 echo "Configuring alacritty -> $DESTINATION/alacritty/alacritty.toml"
-link "$DOTFILE/alacritty.toml" "$DESTINATION/alacritty/alacritty.toml"
+link "$MODULE_DIR/alacritty.toml" "$DESTINATION/alacritty/alacritty.toml"
 
 echo "Done."

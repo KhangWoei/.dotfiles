@@ -1,26 +1,11 @@
 #!/usr/bin/env bash
-set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/../lib/shared.sh"
+MODULE_DIR="$(get_dir "${BASH_SOURCE[0]}")"
 
-DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
-TARGET_DIR="$CONFIG_HOME/tmux"
-TARGET="$TARGET_DIR/tmux.conf"
+DESTINATION="$CONFIG_HOME/tmux"
 
-link() {
-  local src="$1"
-  local dst="$2"
-
-  if [ -e "$dst" ] && [ ! -L "$dst" ]; then
-    echo "  skip: $dst already exists and is not a symlink"
-    return
-  fi
-
-  ln -sf "$src" "$dst"
-  echo "  linked: $dst -> $src"
-}
-
-echo "Configuring tmux -> $TARGET"
-mkdir -p "$TARGET_DIR"
-link "$DOTFILES/tmux.conf" "$TARGET"
+echo "Configuring tmux -> $DESTINATION/tmux.conf"
+mkdir -p "$DESTINATION"
+link "$MODULE_DIR/tmux.conf" "$DESTINATION/tmux.conf"
 
 echo "Done."

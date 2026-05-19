@@ -1,22 +1,10 @@
 #!/usr/bin/env bash
-set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/../lib/shared.sh"
+MODULE_DIR="$(get_dir "${BASH_SOURCE[0]}")"
 
-DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DESTINATION="$HOME"
 
-link() {
-  local src="$1"
-  local dst="$2"
-
-  if [ -e "$dst" ] && [ ! -L "$dst" ]; then
-    echo "  skip: $dst already exists and is not a symlink"
-    return
-  fi
-
-  ln -sf "$src" "$dst"
-  echo "  linked: $dst -> $src"
-}
-
-echo "Configuring rider -> $HOME/.ideavimrc"
-link "$DOTFILES/.ideavimrc" "$HOME/.ideavimrc"
+echo "Configuring rider -> $DESTINATION/.ideavimrc"
+link "$MODULE_DIR/.ideavimrc" "$DESTINATION/.ideavimrc"
 
 echo "Done."

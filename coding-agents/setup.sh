@@ -1,30 +1,24 @@
 #!/usr/bin/env bash
-set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/../lib/shared.sh"
+MODULE_DIR="$(get_dir "${BASH_SOURCE[0]}")"
 
 TOOL="${1:-all}"
-DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 usage() {
   echo "Usage: $(basename "$0") [opencode|claude|all]"
   exit 1
 }
 
-link() {
+_link() {
   local src="$1"
   local dst="$2"
 
-  if git -C "$DOTFILES" check-ignore -q "$src" 2>/dev/null; then
+  if git -C "$MODULE_DIR" check-ignore -q "$src" 2>/dev/null; then
     echo "  skip (gitignored): $(basename "$src")"
     return
   fi
 
-  if [ -e "$dst" ] && [ ! -L "$dst" ]; then
-    echo "  skip: $dst already exists and is not a symlink"
-    return
-  fi
-
-  ln -sf "$src" "$dst"
-  echo "  linked: $dst -> $src"
+  link "$src" "$dst"
 }
 
 setup_opencode() {
@@ -38,11 +32,11 @@ setup_opencode() {
   mkdir -p "$target"
   echo "Configuring opencode -> $target"
 
-  for item in "$DOTFILES/opencode"/*; do
-    link "$item" "$target/$(basename "$item")"
+  for item in "$MODULE_DIR/opencode"/*; do
+    _link "$item" "$target/$(basename "$item")"
   done
 
-  link "$DOTFILES/skills" "$target/skills"
+  _link "$MODULE_DIR/skills" "$target/skills"
 }
 
 setup_claude() {
@@ -50,18 +44,18 @@ setup_claude() {
   mkdir -p "$target"
   echo "Configuring claude -> $target"
 
-  for item in "$DOTFILES/claude"/*; do
-    link "$item" "$target/$(basename "$item")"
+  for item in "$MODULE_DIR/claude"/*; do
+    _link "$item" "$target/$(basename "$item")"
   done
 
-  link "$DOTFILES/skills" "$target/skills"
+  _link "$MODULE_DIR/skills" "$target/skills"
 }
 
 case "$TOOL" in
   opencode) setup_opencode ;;
   claude)   setup_claude ;;
   all)
-      setup_opencode 
+      setup_opencode
       setup_claude ;;
   *)        usage ;;
 esac

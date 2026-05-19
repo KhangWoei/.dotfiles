@@ -1,18 +1,17 @@
 #!/usr/bin/env bash
-set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/../lib/shared.sh"
+MODULE_DIR="$(get_dir "${BASH_SOURCE[0]}")"
 
-DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
-TARGET="$CONFIG_HOME/nvim"
+DESTINATION="$CONFIG_HOME/nvim"
 
-echo "Configuring nvim -> $TARGET"
+echo "Configuring nvim -> $DESTINATION"
 
-if [ -e "$TARGET" ] && [ ! -L "$TARGET" ]; then
-  echo "  skip: $TARGET already exists and is not a symlink"
+if [ -e "$DESTINATION" ] && [ ! -L "$DESTINATION" ]; then
+  echo "  skip: $DESTINATION already exists and is not a symlink"
   exit 0
 fi
 
-ln -sfn "$DOTFILES" "$TARGET"
-echo "  linked: $TARGET -> $DOTFILES"
+ln -sfn "$MODULE_DIR" "$DESTINATION"
+echo "  linked: $DESTINATION -> $MODULE_DIR"
 
 echo "Done."
