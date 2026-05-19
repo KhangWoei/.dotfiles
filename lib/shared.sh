@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-get_dir() {
+lib::shared::get_dir() {
   local source_ref="${1:-${BASH_SOURCE[1]}}"
   cd "$(dirname "$source_ref")" && pwd
 }
 
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 
-link() {
+lib::shared::link() {
   local src="$1"
   local dst="$2"
 

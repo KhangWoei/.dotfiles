@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/shared.sh"
-MODULE_DIR="$(get_dir "${BASH_SOURCE[0]}")"
+MODULE_DIR="$(lib::shared::get_dir "${BASH_SOURCE[0]}")"
 
 DESTINATION="$CONFIG_HOME/nvim"
 

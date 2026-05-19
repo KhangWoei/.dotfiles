@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/shared.sh"
-MODULE_DIR="$(get_dir "${BASH_SOURCE[0]}")"
+MODULE_DIR="$(lib::shared::get_dir "${BASH_SOURCE[0]}")"
 
 TOOL="${1:-all}"
 
-usage() {
+coding-agents::setup::usage() {
   echo "Usage: $(basename "$0") [opencode|claude|all]"
   exit 1
 }
 
-_link() {
+coding-agents::setup::link() {
   local src="$1"
   local dst="$2"
 
@@ -18,10 +18,10 @@ _link() {
     return
   fi
 
-  link "$src" "$dst"
+  lib::shared::link "$src" "$dst"
 }
 
-setup_opencode() {
+coding-agents::setup::setup_opencode() {
   local target="$HOME/.config/opencode"
 
   if [ -L "$target" ]; then
@@ -33,31 +33,31 @@ setup_opencode() {
   echo "Configuring opencode -> $target"
 
   for item in "$MODULE_DIR/opencode"/*; do
-    _link "$item" "$target/$(basename "$item")"
+    coding-agents::setup::link "$item" "$target/$(basename "$item")"
   done
 
-  _link "$MODULE_DIR/skills" "$target/skills"
+  coding-agents::setup::link "$MODULE_DIR/skills" "$target/skills"
 }
 
-setup_claude() {
+coding-agents::setup::setup_claude() {
   local target="$HOME/.claude"
   mkdir -p "$target"
   echo "Configuring claude -> $target"
 
   for item in "$MODULE_DIR/claude"/*; do
-    _link "$item" "$target/$(basename "$item")"
+    coding-agents::setup::link "$item" "$target/$(basename "$item")"
   done
 
-  _link "$MODULE_DIR/skills" "$target/skills"
+  coding-agents::setup::link "$MODULE_DIR/skills" "$target/skills"
 }
 
 case "$TOOL" in
-  opencode) setup_opencode ;;
-  claude)   setup_claude ;;
+  opencode) coding-agents::setup::setup_opencode ;;
+  claude)   coding-agents::setup::setup_claude ;;
   all)
-      setup_opencode
-      setup_claude ;;
-  *)        usage ;;
+      coding-agents::setup::setup_opencode
+      coding-agents::setup::setup_claude ;;
+  *)        coding-agents::setup::usage ;;
 esac
 
 echo "Done."

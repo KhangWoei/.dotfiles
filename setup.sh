@@ -4,12 +4,12 @@ set -euo pipefail
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SUBDIRS=(alacritty nvim git coding-agents rider tmux zshrc)
 
-usage() {
+setup::usage() {
   echo "Usage: $(basename "$0") [$(IFS='|'; echo "${SUBDIRS[*]}")|all]"
   exit 1
 }
 
-run_setup() {
+setup::run_setup() {
   local subdir="$1"
   local script="$DOTFILES/$subdir/setup.sh"
 
@@ -26,13 +26,13 @@ ARG="${1:-all}"
 case "$ARG" in
   all)
     for subdir in "${SUBDIRS[@]}"; do
-      run_setup "$subdir"
+      setup::run_setup "$subdir"
     done
     ;;
   alacritty|nvim|git|coding-agents|rider|tmux|zshrc)
-    run_setup "$ARG"
+    setup::run_setup "$ARG"
     ;;
   *)
-    usage
+    setup::usage
     ;;
 esac
