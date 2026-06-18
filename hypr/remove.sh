@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+source "$(dirname "${BASH_SOURCE[0]}")/../lib/shared.sh"
+
+MODULE_DIR="$(lib::shared::get_dir "${BASH_SOURCE[0]}")"
+CONFIG_DEST="$CONFIG_HOME/hypr"
+XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+
+echo "Cleaning hyprland config -> $CONFIG_DEST"
+lib::shared::unlink "$MODULE_DIR/hyprland.conf" "$CONFIG_DEST/hyprland.conf"
+
+UWSM_DESKTOP_DEST="$XDG_DATA_HOME/wayland-sessions"
+lib::shared::unlink "$MODULE_DIR/hyprland-uwsm.desktop" "$UWSM_DESKTOP_DEST/hyprland-uwsm.desktop"
