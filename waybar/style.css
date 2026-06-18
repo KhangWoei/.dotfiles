@@ -1,0 +1,147 @@
+@import "themes/kanagawa-dragon/style.css";
+
+/* =========================
+   Base
+   ========================= */
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Hack Nerd Font Mono";
+    font-size: 14px;
+    min-height: 0;
+}
+
+/* =========================
+   Waybar container
+   ========================= */
+
+window#waybar {
+    background: alpha(@bg, 0.92);
+    color: @text;
+
+    border-bottom: 2px solid @border;
+}
+
+/* =========================
+   Workspaces
+   ========================= */
+
+#workspaces {
+    margin: 6px 0 6px 10px;
+}
+
+#workspaces button {
+    padding: 4px 10px;
+    margin: 0 4px;
+
+    border-radius: 10px;
+
+    background: transparent;
+    color: @text-muted;
+}
+
+#workspaces button:hover {
+    background: alpha(@primary, 0.12);
+    color: @text;
+}
+
+#workspaces button.active {
+    background: @selection;
+    border: 1px solid alpha(@primary-light, 0.35);
+    color: @text-selected;
+}
+
+/* =========================
+   Modules (generic)
+   ========================= */
+
+#clock,
+#wireplumber,
+#network,
+#cpu,
+#memory,
+#battery,
+#tray,
+#custom-launcher {
+    margin: 6px 6px;
+    padding: 6px 14px;
+
+    border-radius: 12px;
+
+    background: alpha(@bg-alt, 0.95);
+    color: @text;
+}
+
+/* =========================
+   Clock accent
+   ========================= */
+
+#clock {
+    color: @primary-light;
+    border: 1px solid alpha(@primary-light, 0.22);
+}
+
+/* =========================
+   Audio (PipeWire)
+   ========================= */
+
+#wireplumber {
+    color: @text;
+}
+
+#wireplumber.muted {
+    color: #7a8478;
+}
+
+/* =========================
+   Network
+   ========================= */
+
+#network.disconnected {
+    color: #d08770;
+}
+
+/* =========================
+   Battery
+   ========================= */
+
+#battery.warning {
+    color: #e6c384;
+}
+
+#battery.critical {
+    color: #e46876;
+}
+
+#battery.charging {
+    color: #98c379;
+}
+
+/* =========================
+   Tooltip
+   ========================= */
+
+tooltip {
+    background: @bg-alt;
+    border: 1px solid alpha(@primary, 0.25);
+    border-radius: 12px;
+}
+
+tooltip label {
+    color: @text;
+    padding: 4px;
+}
+
+/* =========================
+   Launcher
+   ========================= */
+
+#custom-launcher {
+    font-size: 16px;
+    color: @primary-light;
+}
+
+#custom-launcher:hover {
+    background: alpha(@primary, 0.14);
+}

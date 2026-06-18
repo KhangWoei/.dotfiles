@@ -1,0 +1,82 @@
+@import 
+
+
+* {
+    font-family: "Hack Nerd Font Mono";
+    font-size: 15px;
+}
+
+window {
+    margin: 0px;
+    padding: 18px;
+
+    border: 2px solid @border;
+    border-radius: 14px;
+
+    background-color: @bg;
+
+    color: @text;
+}
+
+#input {
+    margin: 0 0 14px 0;
+    padding: 12px 16px;
+
+    border: 2px solid @primary-dark;
+    border-radius: 10px;
+
+    background-color: @bg-alt;
+
+    color: @text;
+
+    box-shadow: none;
+}
+
+#input:focus {
+    border-color: @primary;
+}
+
+#outer-box {
+    margin: 0px;
+    padding: 0px;
+}
+
+#scroll {
+    margin: 0px;
+    padding: 0px;
+}
+
+#inner-box {
+    margin: 0px;
+    padding: 0px;
+}
+
+#entry {
+    padding: 10px 14px;
+    margin: 4px 10px;
+
+    border-radius: 10px;
+
+    background-color: transparent;
+    color: @text-muted;
+}
+
+#entry:selected {
+    background-color: @selection;
+
+    border-left: 3px solid @primary-light;
+
+    color: @text-selected;
+}
+
+#text:selected {
+    color: @text-selected;
+}
+
+#img {
+    margin-right: 10px;
+}
+
+scrollbar {
+    opacity: 0;
+}

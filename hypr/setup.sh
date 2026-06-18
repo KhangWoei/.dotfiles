@@ -3,12 +3,17 @@
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/shared.sh"
 
 MODULE_DIR="$(lib::shared::get_dir "${BASH_SOURCE[0]}")"
-DESTINATION="$CONFIG_HOME/hypr"
+CONFIG_DEST="$CONFIG_HOME/hypr"
+XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 
-echo "Configuring hyprland -> $DESTINATION"
-mkdir -p "$DESTINATION"
+echo "Configuring hyprland -> $CONFIG_DEST"
+mkdir -p "$CONFIG_DEST"
+lib::shared::link "$MODULE_DIR/hyprland.conf" "$CONFIG_DEST/hyprland.conf"
 
-for item in "$MODULE_DIR"/*.conf; do
-    lib::shared::link "$item" "$DESTINATION/$(basename "$item")"
-done 
+UWSM_DESKTOP_DEST="$XDG_DATA_HOME/wayland-sessions"
+if [ -f "$MODULE_DIR/hyprland-uwsm.desktop" ]; then
+    echo "Installing UWSM desktop file -> $UWSM_DESKTOP_DEST"
+    mkdir -p "$UWSM_DESKTOP_DEST"
+    lib::shared::link "$MODULE_DIR/hyprland-uwsm.desktop" "$UWSM_DESKTOP_DEST/hyprland-uwsm.desktop"
+fi 
 

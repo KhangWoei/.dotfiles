@@ -1,0 +1,29 @@
+@define-color bg            #181616;
+@define-color bg-alt        #1f1f28;
+
+@define-color border        #2d4f67;
+
+@define-color text          #c5c9c5;
+@define-color text-muted    #9da9a0;
+@define-color text-selected #181616;
+
+@define-color primary       #7e9cd8;
+@define-color primary-light #98bbf5;
+@define-color primary-dark  #54546d;
+
+@define-color selection     #2d4f67;
+
+/* Optional extended palette */
+
+@define-color red           #c4746e;
+@define-color orange        #b6927b;
+@define-color yellow        #c4b28a;
+@define-color green         #8a9a7b;
+@define-color cyan          #8ea4a2;
+@define-color blue          #7e9cd8;
+@define-color magenta       #957fb8;
+@define-color pink          #d27e99;
+
+@define-color comment       #727169;
+@define-color fg-dim        #a6a69c;
+@define-color bg-highlight  #223249;
