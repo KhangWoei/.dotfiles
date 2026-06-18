@@ -17,6 +17,13 @@ if [ -f "$MODULE_DIR/hyprland-uwsm.desktop" ]; then
     lib::shared::link "$MODULE_DIR/hyprland-uwsm.desktop" "$UWSM_DESKTOP_DEST/hyprland-uwsm.desktop"
 fi
 
+SCRIPTS_SRC="$MODULE_DIR/scripts"
+SCRIPTS_DST="$CONFIG_DEST/scripts"
+if [ -d "$SCRIPTS_SRC" ]; then
+    echo "Linking scripts -> $SCRIPTS_DST"
+    lib::shared::link "$SCRIPTS_SRC" "$SCRIPTS_DST"
+fi
+
 if [ -d "$MODULE_DIR/services" ]; then
     echo "Setting up hyprland services"
     bash "$MODULE_DIR/services/setup.sh"
