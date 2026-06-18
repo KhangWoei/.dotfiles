@@ -11,3 +11,8 @@ lib::shared::unlink "$MODULE_DIR/hyprland.conf" "$CONFIG_DEST/hyprland.conf"
 
 UWSM_DESKTOP_DEST="$XDG_DATA_HOME/wayland-sessions"
 lib::shared::unlink "$MODULE_DIR/hyprland-uwsm.desktop" "$UWSM_DESKTOP_DEST/hyprland-uwsm.desktop"
+
+if [ -d "$MODULE_DIR/services" ]; then
+    echo "Removing hyprland services"
+    bash "$MODULE_DIR/services/remove.sh"
+fi

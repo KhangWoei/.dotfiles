@@ -15,5 +15,10 @@ if [ -f "$MODULE_DIR/hyprland-uwsm.desktop" ]; then
     echo "Installing UWSM desktop file -> $UWSM_DESKTOP_DEST"
     mkdir -p "$UWSM_DESKTOP_DEST"
     lib::shared::link "$MODULE_DIR/hyprland-uwsm.desktop" "$UWSM_DESKTOP_DEST/hyprland-uwsm.desktop"
+fi
+
+if [ -d "$MODULE_DIR/services" ]; then
+    echo "Setting up hyprland services"
+    bash "$MODULE_DIR/services/setup.sh"
 fi 
 
