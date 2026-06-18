@@ -1,12 +1,4 @@
-# XDG
-export XDG_CONFIG_HOME="$HOME/.config"
-
-# Editor
-export EDITOR="nvim"
-export VISUAL="$EDITOR"
-
-# Git
-export GIT_CONFIG_GLOBAL="$XDG_CONFIG_HOME/.gitconfig"
-
-# SSH
-export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+# Import environment from systemd --user (uwsm-managed session)
+while read -r line; do
+  export "$line"
+done < <(systemctl --user show-environment 2>/dev/null)
