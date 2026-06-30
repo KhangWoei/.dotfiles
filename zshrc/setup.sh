@@ -22,4 +22,15 @@ else
   echo "  skip: $ZSHRC already sources main.zsh"
 fi
 
+# Symlink pacman-installed zsh plugins into Oh My Zsh custom plugins
+OMZ_PLUGINS="$CONFIG_HOME/oh-my-zsh/custom/plugins"
+SYS_PLUGINS="/usr/share/zsh/plugins"
+if [ -d "$SYS_PLUGINS" ]; then
+  mkdir -p "$OMZ_PLUGINS"
+  for plugin_dir in "$SYS_PLUGINS"/*/; do
+    plugin_name="$(basename "$plugin_dir")"
+    lib::shared::link "$plugin_dir" "$OMZ_PLUGINS/$plugin_name"
+  done
+fi
+
 echo "Done."
