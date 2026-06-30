@@ -2,7 +2,7 @@
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SUBDIRS=(alacritty environment.d nvim git hypr coding-agents rider tmux zshrc)
+SUBDIRS=(alacritty environment.d nvim git hypr coding-agents rider ssh tmux zshrc)
 
 remove::usage() {
   echo "Usage: $(basename "$0") [$(IFS='|'; echo "${SUBDIRS[*]}")|all]"
@@ -29,7 +29,7 @@ case "$ARG" in
       remove::run_remove "$subdir"
     done
     ;;
-  alacritty|environment.d|nvim|git|hypr|coding-agents|rider|tmux|zshrc)
+  alacritty|environment.d|nvim|git|hypr|coding-agents|rider|ssh|tmux|zshrc)
     remove::run_remove "$ARG"
     ;;
   *)
