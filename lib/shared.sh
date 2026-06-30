@@ -17,7 +17,7 @@ lib::shared::link() {
     return
   fi
 
-  ln -sf "$src" "$dst"
+  ln -sfn "$src" "$dst"
   echo "  linked: $dst -> $src"
 }
 
