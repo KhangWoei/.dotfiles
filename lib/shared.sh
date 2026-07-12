@@ -12,9 +12,13 @@ lib::shared::link() {
   local src="$1"
   local dst="$2"
 
-  if [ -e "$dst" ] && [ ! -L "$dst" ]; then
-    echo "  skip: $dst already exists and is not a symlink"
-    return
+  if [ ! -e "$dst" ]; then
+      echo "  warn: $dst does not exist, creating"
+      mkdir -p "$dst"
+  fi
+
+  if [ ! -L "$dst" ]; then
+    echo "  warn: $dst already exists it will be overwritten"
   fi
 
   ln -sfn "$src" "$dst"
