@@ -21,7 +21,7 @@ SCRIPTS_SRC="$MODULE_DIR/scripts"
 SCRIPTS_DST="$CONFIG_DEST/scripts"
 if [ -d "$SCRIPTS_SRC" ]; then
     echo "Linking scripts -> $SCRIPTS_DST"
-    lib::shared::link "$SCRIPTS_SRC" "$SCRIPTS_DST"
+    lib::shared::link "$SCRIPTS_SRC" "$SCRIPTS_DST" dir
 fi
 
 if [ -d "$MODULE_DIR/services" ]; then

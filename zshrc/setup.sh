@@ -29,7 +29,7 @@ if [ -d "$SYS_PLUGINS" ]; then
   mkdir -p "$OMZ_PLUGINS"
   for plugin_dir in "$SYS_PLUGINS"/*/; do
     plugin_name="$(basename "$plugin_dir")"
-    lib::shared::link "$plugin_dir" "$OMZ_PLUGINS/$plugin_name"
+    lib::shared::link "$plugin_dir" "$OMZ_PLUGINS/$plugin_name" dir
   done
 fi
 

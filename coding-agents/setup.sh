@@ -18,7 +18,10 @@ coding-agents::setup::link() {
     return
   fi
 
-  lib::shared::link "$src" "$dst"
+  local type="file"
+  [ -d "$src" ] && type="dir"
+
+  lib::shared::link "$src" "$dst" "$type"
 }
 
 coding-agents::setup::setup_opencode() {
