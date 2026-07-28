@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-source "$(dirname "${bash_source[0]}")/../lib/shared.sh"
-module_dir="$(lib::shared::get_dir "${bash_source[0]}")"
+source "$(dirname "${BASH_SOURCE[0]}")/../lib/shared.sh"
+MODULE_DIR="$(lib::shared::get_dir "${BASH_SOURCE[0]}")"
 
 echo "Enabling rsyslog user service: rsyslog"
 if systemctl is-active --quiet rsyslog; then
