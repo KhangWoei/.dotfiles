@@ -49,9 +49,9 @@ end
 
 ufo.keys = function()
     return {
-        { "<leader>ca", function() require("ufo").closeAllFolds() end, desc = "[C]ollapse [A]ll" },
+        { "<leader>zc", function() require("ufo").closeAllFolds() end, desc = "Close All Folds" },
         { "<leader>cc", "zc",                                          desc = "[C]ollapse [C]urrent" },
-        { "<leader>ea", function() require("ufo").openAllFolds() end,  desc = "[E]xpand [A]ll" },
+        { "<leader>zo", function() require("ufo").openAllFolds() end,  desc = "Open All Folds" },
         { "<leader>ec", "zo",                                          desc = "[E]xpand [C]urrent" },
     }
 end
