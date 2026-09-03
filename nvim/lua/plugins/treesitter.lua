@@ -1,6 +1,7 @@
 -- treesitter.lua
 local treesitter = {
     'nvim-treesitter/nvim-treesitter',
+    branch = 'master', -- 'main' is a rewrite with a different, non-'configs' API
     dependencies = {
         'nvim-treesitter/nvim-treesitter-textobjects',
     },
