@@ -48,12 +48,7 @@ ufo.config = function()
 end
 
 ufo.keys = function()
-    return {
-        { "<leader>zc", function() require("ufo").closeAllFolds() end, desc = "Close All Folds" },
-        { "<leader>cc", "zc",                                          desc = "[C]ollapse [C]urrent" },
-        { "<leader>zo", function() require("ufo").openAllFolds() end,  desc = "Open All Folds" },
-        { "<leader>ec", "zo",                                          desc = "[E]xpand [C]urrent" },
-    }
+    return require("plugins.nvim-ufo.keymaps")
 end
 
 return ufo
