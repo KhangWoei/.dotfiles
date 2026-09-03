@@ -49,10 +49,10 @@ end
 
 ufo.keys = function()
     return {
-        { "<leader>ca", require("ufo").closeAllFolds, desc = "[C]ollapse [A]ll" },
-        { "<leader>cc", "zc",                         desc = "[C]ollapse [C]urrent" },
-        { "<leader>ea", require("ufo").openAllFolds,  desc = "[E]xpand [A]ll" },
-        { "<leader>ec", "zo",                         desc = "[E]xpand [C]urrent" },
+        { "<leader>ca", function() require("ufo").closeAllFolds() end, desc = "[C]ollapse [A]ll" },
+        { "<leader>cc", "zc",                                          desc = "[C]ollapse [C]urrent" },
+        { "<leader>ea", function() require("ufo").openAllFolds() end,  desc = "[E]xpand [A]ll" },
+        { "<leader>ec", "zo",                                          desc = "[E]xpand [C]urrent" },
     }
 end
 
