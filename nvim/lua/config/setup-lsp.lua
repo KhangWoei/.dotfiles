@@ -81,10 +81,12 @@ local capabilities = vim.lsp.protocol.make_client_capabilities()
 capabilities = require('cmp_nvim_lsp').default_capabilities(capabilities)
 
 for server, settings in pairs(servers) do
-    require('lspconfig')[server].setup {
+    vim.lsp.config(server, {
         cmd = commands[server],
         capabilities = capabilities,
         on_attach = on_attach,
         settings = settings
-    }
+    })
 end
+
+vim.lsp.enable(vim.tbl_keys(servers))
