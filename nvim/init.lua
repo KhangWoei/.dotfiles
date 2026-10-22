@@ -25,5 +25,6 @@ require('lazy').setup({
   rocks = { enabled = false },
 })
 
+require("config.keymaps-check").build_global_registry()
 
 require("config.setup-lsp")

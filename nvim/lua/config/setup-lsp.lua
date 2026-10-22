@@ -9,6 +9,7 @@ local on_attach = function(_, bufnr)
             desc = 'LSP: ' .. desc
         end
 
+        require('config.keymaps-check').check_buffer_local(keys, 'n', 'LSP on_attach')
         vim.keymap.set('n', keys, func, { buffer = bufnr, desc = desc })
     end
 
