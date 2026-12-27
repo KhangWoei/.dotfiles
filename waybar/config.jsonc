@@ -21,11 +21,11 @@
     "clock"
   ],
   "modules-right": [
-    "privacy",
     "group/volume",
     "network",
     "group/resource-usage",
     "battery",
-    "tray"
+    "tray",
+    "privacy"
   ]
 }

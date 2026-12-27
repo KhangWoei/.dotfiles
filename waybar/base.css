@@ -21,13 +21,21 @@ window#waybar {
 #network,
 #resource-usage,
 #battery,
-#tray,
 #custom-launcher {
     margin: 6px 6px;
     padding: 6px 14px;
     background: alpha(@bg-alt, 0.95);
     color: @text;
 }
+
+#tray,
+#privacy {
+    margin: 6px 6px;
+    padding: 6px 14px;
+    background: transparent;
+}
+
+
 
 /* Tooltip */
 
