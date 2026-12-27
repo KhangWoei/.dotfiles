@@ -13,14 +13,12 @@
 window#waybar {
     background: alpha(@bg, 0.92);
     color: @text;
-
     border-bottom: 2px solid @border;
 }
 
 /* Shared pill style: add new pill modules here */
-
 #clock,
-#wireplumber,
+#volume,
 #network,
 #resource-usage,
 #battery,
@@ -28,9 +26,6 @@ window#waybar {
 #custom-launcher {
     margin: 6px 6px;
     padding: 6px 14px;
-
-    border-radius: 12px;
-
     background: alpha(@bg-alt, 0.95);
     color: @text;
 }
@@ -40,7 +35,6 @@ window#waybar {
 tooltip {
     background: @bg-alt;
     border: 1px solid alpha(@primary, 0.25);
-    border-radius: 12px;
 }
 
 tooltip label {
