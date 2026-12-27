@@ -7,7 +7,7 @@ CONFIG_DEST="$CONFIG_HOME/hypr"
 XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 
 echo "Cleaning hyprland config -> $CONFIG_DEST"
-lib::shared::unlink "$MODULE_DIR/hyprland.conf" "$CONFIG_DEST/hyprland.conf"
+lib::shared::unlink "$MODULE_DIR/hyprland.lua" "$CONFIG_DEST/hyprland.lua"
 
 UWSM_DESKTOP_DEST="$XDG_DATA_HOME/wayland-sessions"
 lib::shared::unlink "$MODULE_DIR/hyprland-uwsm.desktop" "$UWSM_DESKTOP_DEST/hyprland-uwsm.desktop"

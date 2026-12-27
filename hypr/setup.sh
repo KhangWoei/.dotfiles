@@ -8,7 +8,7 @@ XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 
 echo "Configuring hyprland -> $CONFIG_DEST"
 mkdir -p "$CONFIG_DEST"
-lib::shared::link "$MODULE_DIR/hyprland.conf" "$CONFIG_DEST/hyprland.conf"
+lib::shared::link "$MODULE_DIR/hyprland.lua" "$CONFIG_DEST/hyprland.lua"
 
 UWSM_DESKTOP_DEST="$XDG_DATA_HOME/wayland-sessions"
 if [ -f "$MODULE_DIR/hyprland-uwsm.desktop" ]; then
