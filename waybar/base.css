@@ -11,9 +11,8 @@
 /* Waybar container */
 
 window#waybar {
-    background: alpha(@bg, 0.92);
+    background-color: transparent;
     color: @text;
-    border-bottom: 2px solid @border;
 }
 
 /* Shared pill style: add new pill modules here */
