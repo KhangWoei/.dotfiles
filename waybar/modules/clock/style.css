@@ -1,0 +1,4 @@
+#clock {
+    color: @primary-light;
+    border: 1px solid alpha(@primary-light, 0.22);
+}

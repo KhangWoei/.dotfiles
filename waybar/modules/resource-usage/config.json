@@ -1,0 +1,15 @@
+{
+  "group/resource-usage": {
+    "orientation": "inherit",
+    "modules": [
+      "cpu",
+      "memory"
+    ]
+  },
+  "cpu": {
+    "format": "  {usage}%"
+  },
+  "memory": {
+    "format": "  {used}G"
+  }
+}

@@ -1,0 +1,49 @@
+/* Base */
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Hack Nerd Font Mono";
+    font-size: 14px;
+    min-height: 0;
+}
+
+/* Waybar container */
+
+window#waybar {
+    background: alpha(@bg, 0.92);
+    color: @text;
+
+    border-bottom: 2px solid @border;
+}
+
+/* Shared pill style: add new pill modules here */
+
+#clock,
+#wireplumber,
+#network,
+#resource-usage,
+#battery,
+#tray,
+#custom-launcher {
+    margin: 6px 6px;
+    padding: 6px 14px;
+
+    border-radius: 12px;
+
+    background: alpha(@bg-alt, 0.95);
+    color: @text;
+}
+
+/* Tooltip */
+
+tooltip {
+    background: @bg-alt;
+    border: 1px solid alpha(@primary, 0.25);
+    border-radius: 12px;
+}
+
+tooltip label {
+    color: @text;
+    padding: 4px;
+}

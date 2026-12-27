@@ -1,0 +1,7 @@
+#wireplumber {
+    color: @text;
+}
+
+#wireplumber.muted {
+    color: #7a8478;
+}

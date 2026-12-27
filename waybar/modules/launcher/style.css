@@ -1,0 +1,8 @@
+#custom-launcher {
+    font-size: 16px;
+    color: @primary-light;
+}
+
+#custom-launcher:hover {
+    background: alpha(@primary, 0.14);
+}

@@ -1,0 +1,11 @@
+#battery.warning {
+    color: #e6c384;
+}
+
+#battery.critical {
+    color: #e46876;
+}
+
+#battery.charging {
+    color: #98c379;
+}

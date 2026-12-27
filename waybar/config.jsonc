@@ -2,70 +2,28 @@
   "layer": "top",
   "position": "top",
   "height": 34,
-
+  "include": [
+    "~/.config/waybar/modules/launcher/config.json",
+    "~/.config/waybar/modules/workspaces/config.json",
+    "~/.config/waybar/modules/clock/config.json",
+    "~/.config/waybar/modules/volume/config.json",
+    "~/.config/waybar/modules/network/config.json",
+    "~/.config/waybar/modules/resource-usage/config.json",
+    "~/.config/waybar/modules/battery/config.json",
+    "~/.config/waybar/modules/tray/config.json"
+  ],
   "modules-left": [
     "custom/launcher",
     "hyprland/workspaces"
   ],
-
   "modules-center": [
     "clock"
   ],
-
   "modules-right": [
     "wireplumber",
     "network",
-    "cpu",
-    "memory",
+    "group/resource-usage",
     "battery",
     "tray"
-  ],
-
-  "hyprland/workspaces": {
-    "format": "{name}",
-    "on-click": "activate"
-  },
-
-  "clock": {
-    "format": "  {:%a %d %b  %H:%M}"
-  },
-
-  "wireplumber": {
-    "format": "󰕾  {volume}%",
-    "format-muted": "󰖁 muted",
-    "scroll-step": 5,
-    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-  },
-
-  "network": {
-    "format-wifi": "󰤨  {essid}",
-    "format-ethernet": "󰈀  wired",
-    "format-disconnected": "󰤭  offline"
-  },
-
-  "cpu": {
-    "format": "  {usage}%"
-  },
-
-  "memory": {
-    "format": "  {used}G"
-  },
-
-  "battery": {
-    "format": "  {capacity}%",
-    "format-charging": " {capacity}%",
-    "states": {
-      "warning": 30,
-      "critical": 15
-    }
-  },
-
-  "tray": {
-    "spacing": 10
-  },
-
-  "custom/launcher": {
-    "format": "",
-    "on-click": "wofi --show drun"
-  }
+  ]
 }
