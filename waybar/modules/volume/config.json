@@ -1,8 +1,25 @@
 {
+  "group/volume": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 250,
+      "transition-left-to-right": true
+    },
+    "modules": [
+      "wireplumber",
+      "pulseaudio/slider"
+    ]
+  },
   "wireplumber": {
     "format": "󰕾  {volume}%",
     "format-muted": "󰖁 muted",
     "scroll-step": 5,
     "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+  "pulseaudio/slider": {
+    "min": 0,
+    "max": 100,
+    "orientation": "horizontal",
+    "zero-on-mute": false
   }
 }

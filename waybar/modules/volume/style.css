@@ -1,7 +1,43 @@
+/* The pill is drawn by the group (#volume, see base.css) */
+
 #wireplumber {
     color: @text;
 }
 
 #wireplumber.muted {
     color: #7a8478;
+}
+
+/* Slider*/
+
+#pulseaudio-slider {
+    padding: 0 0 0 12px;
+}
+
+#pulseaudio-slider trough {
+    min-width: 100px;
+    min-height: 6px;
+    border-radius: 3px;
+    background: @primary-dark;
+}
+
+#pulseaudio-slider highlight {
+    min-height: 6px;
+    border-radius: 3px;
+    background: @primary-light;
+}
+
+/* Negative margin lets the handle overhang the thin trough */
+#pulseaudio-slider slider {
+    min-width: 12px;
+    min-height: 12px;
+    margin: -3px 0;
+    border-radius: 6px;
+    background: @text;
+    box-shadow: none;
+}
+
+#pulseaudio-slider.muted highlight,
+#pulseaudio-slider.muted slider {
+    background: #7a8478;
 }

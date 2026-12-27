@@ -20,7 +20,7 @@
     "clock"
   ],
   "modules-right": [
-    "wireplumber",
+    "group/volume",
     "network",
     "group/resource-usage",
     "battery",
