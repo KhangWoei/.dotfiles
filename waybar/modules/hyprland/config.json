@@ -1,0 +1,11 @@
+{
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "on-click": "activate"
+  },
+  "hyprland/submap": {
+      "format": "{submap}",
+      "max-length": 16,
+      "tooltip": true
+  }
+}

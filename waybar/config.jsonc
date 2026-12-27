@@ -4,7 +4,7 @@
   "height": 34,
   "include": [
     "~/.config/waybar/modules/launcher/config.json",
-    "~/.config/waybar/modules/workspaces/config.json",
+    "~/.config/waybar/modules/hyprland/config.json",
     "~/.config/waybar/modules/clock/config.json",
     "~/.config/waybar/modules/volume/config.json",
     "~/.config/waybar/modules/network/config.json",
@@ -13,8 +13,8 @@
     "~/.config/waybar/modules/tray/config.json"
   ],
   "modules-left": [
-    "custom/launcher",
-    "hyprland/workspaces"
+    "hyprland/workspaces",
+    "hyprland/submap"
   ],
   "modules-center": [
     "clock"

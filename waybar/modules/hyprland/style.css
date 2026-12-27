@@ -1,0 +1,22 @@
+#workspaces {
+    margin: 6px 0 6px 10px;
+}
+
+#workspaces button {
+    padding: 4px 10px;
+    margin: 0 4px;
+
+    background: transparent;
+    color: @text-muted;
+}
+
+#workspaces button:hover {
+    background: alpha(@primary, 0.12);
+    color: @text;
+}
+
+#workspaces button.active {
+    background: @selection;
+    border: 1px solid alpha(@primary-light, 0.35);
+    color: @text-selected;
+}

@@ -3,7 +3,7 @@
 @import "base.css";
 
 @import "modules/launcher/style.css";
-@import "modules/workspaces/style.css";
+@import "modules/hyprland/style.css";
 @import "modules/clock/style.css";
 @import "modules/volume/style.css";
 @import "modules/network/style.css";
