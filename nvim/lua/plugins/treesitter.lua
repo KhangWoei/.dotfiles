@@ -1,16 +1,14 @@
 -- treesitter.lua
 local treesitter = {
     'nvim-treesitter/nvim-treesitter',
-    branch = 'master', -- 'main' is a rewrite with a different, non-'configs' API
+    branch = 'main',
+    lazy = false,
     dependencies = {
         'nvim-treesitter/nvim-treesitter-textobjects',
     },
     build = ':TSUpdate',
-}
-
-treesitter.config = function()
-    require('nvim-treesitter.configs').setup {
-        ensure_installed = {
+    config = function()
+        require('nvim-treesitter').install {
             'c_sharp',
             'go',
             'lua',
@@ -21,14 +19,18 @@ treesitter.config = function()
             'vimdoc',
             'vim',
             'bash',
-        },
+            'markdown',
+            'markdown_inline',
+        }
 
-        auto_install = false,
-
-        highlight = { enable = true },
-        indent = { enable = true },
-    }
-end
+        vim.api.nvim_create_autocmd('FileType', {
+            callback = function(args)
+                if pcall(vim.treesitter.start, args.buf) then
+                    vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                end
+            end,
+        })
+    end,
+}
 
 return treesitter
-
