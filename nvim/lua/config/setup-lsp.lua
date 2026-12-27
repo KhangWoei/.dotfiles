@@ -2,8 +2,6 @@
 -- [[ Configure LSP ]]
 --  This function gets run when an LSP connects to a particular buffer.
 local on_attach = function(_, bufnr)
-    -- In this case, we create a function that lets us more easily define mappings specific
-    -- for LSP related items. It sets the mode, buffer and description for us each time.
     local nmap = function(keys, func, desc)
         if desc then
             desc = 'LSP: ' .. desc
@@ -42,7 +40,6 @@ local on_attach = function(_, bufnr)
 end
 
 
--- document existing key chains
 require('which-key').add {
     { '<leader>c', group = '[C]ode' },
     { '<leader>d', group = '[D]ocument' },
@@ -65,6 +62,7 @@ local servers = {
     terraformls = {},
     pyright = {},
     ts_ls = {},
+    clangd = {},
 }
 
 local commands = {
@@ -74,6 +72,7 @@ local commands = {
     terraformls = { "terraform-ls", "serve" },
     pyright = { "pyright-langserver", "--stdio" },
     ts_ls = { "typescript-language-server", "--stdio" },
+    clangd = { "clangd" }
 }
 
 
