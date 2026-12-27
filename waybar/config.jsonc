@@ -10,7 +10,8 @@
     "~/.config/waybar/modules/network/config.json",
     "~/.config/waybar/modules/resource-usage/config.json",
     "~/.config/waybar/modules/battery/config.json",
-    "~/.config/waybar/modules/tray/config.json"
+    "~/.config/waybar/modules/tray/config.json",
+    "~/.config/waybar/modules/privacy/config.json"
   ],
   "modules-left": [
     "hyprland/workspaces",
@@ -20,6 +21,7 @@
     "clock"
   ],
   "modules-right": [
+    "privacy",
     "group/volume",
     "network",
     "group/resource-usage",
